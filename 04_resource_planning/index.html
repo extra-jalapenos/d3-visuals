@@ -16,6 +16,7 @@
     import { teams, getWorkerHoursForTimeframe } from "./estimated-resources.js"
     import { fabricateWorkerHours } from "./fabricateResources.js"
     import { getPointsByDate } from "./accumulatedPoints.js";
+    import { predictionMapInstance } from "./src/prediction.js"
 
     // for FULL view!
     const clientWidth = document.documentElement.clientWidth
@@ -226,6 +227,7 @@
     const today = new Date(2023, 7, 10)
     const startTimeFrame = new Date(2023, 0, 1), endTimeFrame = new Date(2024, 11, 31)
     await renderAvailableResources(startTimeFrame, endTimeFrame)
+    console.log()
 
 </script>
 </body>

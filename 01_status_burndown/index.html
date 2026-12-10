@@ -108,6 +108,7 @@
 			}
 
 			const NBIIMatches = contactDates.filter(worklog => worklog.date >= worklogMap.get("NB I") && worklog.date <= worklogMap.get("Fertigstellung"))
+			console.log(NBIIMatches.length)
 			if (NBIIMatches.length) {
 				timeline.set("NB II", d3.min(NBIIMatches, d => d.date))
 			}

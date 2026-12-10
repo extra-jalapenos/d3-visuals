@@ -1,11 +1,9 @@
-console.log("d3", d3)
+import { indexAuditDueDates } from "/00_constants/auditDueDate.js"
+import { cleanWorklogData } from "/00_constants/worklog.js"
+import { processLogs } from "/00_constants/auditStatusProgression.js"
 
 // because my data is so old i'm gonna pretend that "TODAY" is the 10th of Feb 2023
-export const pastAuditWorklogAnalysis = async (today = new Date()) => {
-	const worklogDataRaw = await d3.tsv("/00_constants/data/worklogs.txt")
-    const auditDataRaw = await d3.tsv("../02_audit_duedates/audits.txt")
-    const steps = await loadSteps()
-
+export const pastAuditWorklogAnalysis = async (worklogDataRaw, auditDataRaw, steps, today = new Date()) => {
     const auditDueDates = indexAuditDueDates(auditDataRaw.filter(d => d.auditId.includes("eeg2009")))
 
     const worklogData = cleanWorklogData(worklogDataRaw.map(d => {
@@ -42,11 +40,8 @@ export const pastAuditWorklogAnalysis = async (today = new Date()) => {
 	return d3.group(relevantEntries, d => d.auditType)
 }
 
-export const renderPastAuditWorklogAnalsysis = () => {
-
-	// replace with new Date() for true today
-	const today = new Date(2023, 1, 10) // actually today: const today = new Date()
-	const itemsPerAuditType = pastAuditWorklogAnalysis(today)
+export const renderPastAuditWorklogAnalsysis = (worklogDataRaw, auditDataRaw, steps, today = new Date()) => {
+	const itemsPerAuditType = pastAuditWorklogAnalysis(worklogDataRaw, auditDataRaw, steps, today)
 	// the canvas is clientSizing - margins
 	const margin = { top: 20, left: 40, bottom: 30, right: 30}
 	const plotHeight = clientHeight / 2 - margin.bottom - margin.top
